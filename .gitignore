@@ -56,3 +56,6 @@ datasets/
 .DS_Store
 Thumbs.db
 .vscode/
+node_modules/
+.netlify/*
+!.netlify/results.md

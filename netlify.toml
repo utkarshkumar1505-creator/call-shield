@@ -1,0 +1,21 @@
+# Only the web client is published as static files. Python sources, tests,
+# training scripts and fixtures stay private.
+[build]
+  publish = "client"
+
+# The backend (upload scoring, live WebSocket stream, telephony alerts) runs on
+# Netlify Server from netlify/server/index.mjs, a Node port of
+# src/callshield/server/app.py.
+
+# Keep old /client/ links working now that the app is served from the root.
+[[redirects]]
+  from = "/client/*"
+  to = "/:splat"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "microphone=(self)"
