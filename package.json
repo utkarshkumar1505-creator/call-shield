@@ -1,0 +1,14 @@
+{
+  "name": "callshield-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/client/test_logic.mjs tests/unit/server/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/server": "^0.1.6"
+  }
+}
